@@ -1,0 +1,183 @@
+.savanna-chat {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  font-family: inherit;
+}
+
+.savanna-chat-launcher {
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #245b42;
+  box-shadow: 0 8px 28px #0003;
+  cursor: pointer;
+}
+
+.savanna-chat-panel {
+  width: min(370px, calc(100vw - 32px));
+  height: min(520px, calc(100vh - 115px));
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px #0003;
+}
+
+.savanna-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  color: #fff;
+  background: #245b42;
+}
+
+.savanna-chat-header strong,
+.savanna-chat-header span {
+  display: block;
+}
+
+.savanna-chat-header span {
+  margin-top: 3px;
+  font-size: 12px;
+  opacity: .8;
+}
+
+.savanna-chat-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.savanna-chat-header-actions button {
+  border: 0;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+
+.savanna-chat-header-actions button:first-child {
+  padding: 6px 9px;
+  border: 1px solid #ffffff70;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.savanna-chat-messages {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  background: #f8faf8;
+}
+
+.savanna-chat-message {
+  max-width: 88%;
+  width: fit-content;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.savanna-chat-message.assistant {
+  color: #26352d;
+  background: #e8eee9;
+  border-bottom-left-radius: 3px;
+}
+
+.savanna-chat-message.user {
+  margin-left: auto;
+  color: #fff;
+  background: #245b42;
+  border-bottom-right-radius: 3px;
+}
+
+.savanna-chat-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.savanna-chat-spinner {
+  animation: savanna-chat-spin 1s linear infinite;
+}
+
+@keyframes savanna-chat-spin {
+  to { transform: rotate(360deg); }
+}
+
+.savanna-chat-error {
+  color: #b42318;
+  font-size: 12px;
+}
+
+.savanna-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.savanna-chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+}
+
+.savanna-chat-form input:focus {
+  border-color: #245b42;
+}
+
+.savanna-chat-form button {
+  width: 42px;
+  border: 0;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #245b42;
+  cursor: pointer;
+}
+
+.savanna-chat-form button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.savanna-chat-note {
+  margin: 0;
+  padding: 0 12px 10px;
+  color: #6b7280;
+  font-size: 10px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .savanna-chat {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .savanna-chat-panel {
+    width: calc(100vw - 28px);
+    height: min(500px, calc(100vh - 95px));
+  }
+}

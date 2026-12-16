@@ -1,0 +1,34 @@
+
+.guest-itinerary-day {
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(40, 55, 35, 0.14);
+}
+
+.guest-itinerary-day h3 {
+  margin: 8px 0 12px;
+}
+
+.guest-itinerary-day p {
+  margin: 7px 0;
+  line-height: 1.65;
+}
+
+.guest-itinerary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0 8px;
+  font-weight: 700;
+}
+
+.guest-itinerary-total strong {
+  font-size: 1.15rem;
+}
+
+.guest-itinerary-note {
+  margin-top: 14px;
+  color: #66705f;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
