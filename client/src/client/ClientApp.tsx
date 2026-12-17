@@ -339,7 +339,7 @@ export default function ClientApp() {
 
         <header className="client-header">
           <div>
-            <p className="client-eyebrow">SAVANNA TRAILS / CLIENT AREA</p>
+            <p className="client-eyebrow">SPLINDER SAFARIS / CLIENT AREA</p>
             <h2>{page === 'overview' ? 'My dashboard' : page === 'booking' ? 'Book your safari' : nav.find(n => n.id === page)?.label}</h2>
           </div>
           <div className="client-user">
@@ -503,7 +503,7 @@ export default function ClientApp() {
 
         {page === 'messages' && <>
           <section className="client-panel">
-            <h3>Messages from Savanna Trails</h3>
+            <h3>Messages from Splinder Safaris</h3>
             <p className="client-muted">
               Read responses and updates about your safari enquiries here.
             </p>
@@ -535,7 +535,7 @@ export default function ClientApp() {
                   {enquiry.replies?.length
                     ? enquiry.replies.map((reply, index) => (
                       <article className="client-message-reply" key={`${reply.createdAt}-${index}`}>
-                        <b>{reply.senderName || 'Savanna Trails Team'}</b>
+                        <b>{reply.senderName || 'Splinder Safaris Team'}</b>
                         <p>{reply.message}</p>
                         <small>{new Date(reply.createdAt).toLocaleString()}</small>
                       </article>

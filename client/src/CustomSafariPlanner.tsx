@@ -96,6 +96,7 @@ export default function CustomSafariPlanner({
   const [step, setStep] = useState(0)
   const [plan, setPlan] = useState<SafariPlan>(initialPlan)
   const [submitting, setSubmitting] = useState(false)
+  const [submissionId] = useState(() => globalThis.crypto.randomUUID())
   const [error, setError] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [guestLink, setGuestLink] = useState('')
@@ -130,6 +131,7 @@ export default function CustomSafariPlanner({
     ].filter(Boolean).join('\n')
 
     const payload = {
+      submissionId,
       name: plan.name,
       email: plan.email,
       phone: plan.phone,

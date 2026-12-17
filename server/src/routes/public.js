@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import mongoose from 'mongoose'
-import { createHash, randomBytes } from 'node:crypto'
+import { createHash, createHmac } from 'node:crypto'
 import Enquiry from '../models/Enquiry.js'
 import SafariPackage from '../models/SafariPackage.js'
 import Destination from '../models/Destination.js'
@@ -11,6 +11,7 @@ const router = Router()
 router.post('/enquiries', async (req, res, next) => {
   try {
     const {
+      submissionId,
       name,
       email,
       phone,
@@ -56,12 +57,33 @@ router.post('/enquiries', async (req, res, next) => {
       })
     }
 
-    const guestAccessToken = randomBytes(32).toString('hex')
+    if (typeof submissionId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(submissionId)) {
+      return res.status(400).json({ message: 'Invalid submission ID. Please refresh the planner and try again.' })
+    }
+
+    // Derive a private token on the server; never use the browser ID as the access token.
+    const guestAccessToken = createHmac('sha256', process.env.JWT_SECRET)
+      .update(`guest-enquiry:${submissionId}`)
+      .digest('hex')
+
     const guestAccessTokenHash = createHash('sha256')
       .update(guestAccessToken)
       .digest('hex')
 
+    const existingEnquiry = await Enquiry.findOne({ submissionId })
+    if (existingEnquiry) {
+      return res.status(200).json({
+        message: 'Your safari enquiry has already been received.',
+        id: existingEnquiry.id,
+        ...(process.env.NODE_ENV === 'development' &&
+          ['localhost', '127.0.0.1'].includes(req.hostname)
+          ? { developmentGuestLink: `http://localhost:5173/enquiry/${guestAccessToken}` }
+          : {})
+      })
+    }
+
     const enquiry = await Enquiry.create({
+      submissionId,
       guestAccessTokenHash,
       guestAccessExpiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
       name: name.trim(),
@@ -78,31 +100,24 @@ router.post('/enquiries', async (req, res, next) => {
       safariPlan: safariPlan || null
     })
 
-    let emailSent = false
-
-    try {
-      const emailResult = await sendGuestEnquiryAccessEmail({
-        email: enquiry.email,
-        name: enquiry.name,
-        token: guestAccessToken
-      })
-      emailSent = emailResult.sent
-    } catch (emailError) {
-      console.error('Guest enquiry email delivery failed:', emailError.message)
-    }
-
+    // Respond immediately; email delivery must not hold up the enquiry.
     res.status(201).json({
-      message: emailSent
-        ? 'Your safari enquiry has been received. Check your email for your private conversation link.'
-        : 'Your safari enquiry has been received, but we could not send your conversation link by email. Our team will contact you.',
+      message: 'Your safari enquiry has been received. If email delivery is available, your private conversation link will arrive by email.',
       id: enquiry.id,
-      emailSent,
       ...(process.env.NODE_ENV === 'development' &&
         ['localhost', '127.0.0.1'].includes(req.hostname)
         ? {
             developmentGuestLink: `http://localhost:5173/enquiry/${guestAccessToken}`
           }
         : {})
+    })
+
+    sendGuestEnquiryAccessEmail({
+      email: enquiry.email,
+      name: enquiry.name,
+      token: guestAccessToken
+    }).catch(emailError => {
+      console.error('Guest enquiry email delivery failed:', emailError.message)
     })
   } catch (error) {
     next(error)

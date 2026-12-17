@@ -18,8 +18,8 @@ export async function sendGuestEnquiryAccessEmail({ email, name, token }) {
     body: JSON.stringify({
       from,
       to: [email],
-      subject: 'Your Savanna Trails safari enquiry',
-      text: `Hello ${name},\n\nThank you for contacting Savanna Trails. Use this private link to view your safari enquiry and communicate with our team:\n\n${link}\n\nThis link expires in 30 days. Keep it private.\n\nSavanna Trails Team`
+      subject: 'Your Splinder Safaris safari enquiry',
+      text: `Hello ${name},\n\nThank you for contacting Splinder Safaris. Use this private link to view your safari enquiry and communicate with our team:\n\n${link}\n\nThis link expires in 30 days. Keep it private.\n\nSplinder Safaris Team`
     })
   })
 

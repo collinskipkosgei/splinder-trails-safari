@@ -1,6 +1,7 @@
 import mongoose from 'mongoose'
 
 const enquirySchema = new mongoose.Schema({
+  submissionId: { type: String, trim: true, select: false },
   name: { type: String, required: true, trim: true, maxlength: 100 },
   email: { type: String, required: true, trim: true, lowercase: true, maxlength: 160 },
   phone: { type: String, trim: true, maxlength: 40 },
@@ -22,11 +23,12 @@ const enquirySchema = new mongoose.Schema({
   guestAccessRevokedAt: { type: Date, default: null },
   replies: [{
     message: { type: String, required: true, trim: true, maxlength: 3000 },
-    senderName: { type: String, default: 'Savanna Trails Team' },
+    senderName: { type: String, default: 'Splinder Safaris Team' },
     createdAt: { type: Date, default: Date.now }
   }]
 }, { timestamps: true })
 
 enquirySchema.index({ createdAt: -1 })
+enquirySchema.index({ submissionId: 1 }, { unique: true, sparse: true })
 enquirySchema.index({ guestAccessTokenHash: 1 }, { unique: true, sparse: true })
 export default mongoose.model('Enquiry', enquirySchema)

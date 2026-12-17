@@ -80,9 +80,8 @@ function App() {
       </div>
 
       <header className="header">
-        <a className="brand" href="#home" aria-label="Savanna Trails home">
-          <span className="brand-mark"><Leaf size={22} strokeWidth={1.7} /></span>
-          <span><strong>SAVANNA</strong><small>TRAILS & TOURS</small></span>
+        <a className="brand" href="#home" aria-label="Splinder Safaris home">
+          <img src="/splinder-safaris-logo.png" alt="Splinder Safaris - Discover Kenya. Experience the Wild." />
         </a>
         <button className="mobile-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
           {menuOpen ? <X /> : <Menu />}
@@ -185,7 +184,7 @@ function App() {
         <section className="quote-section" id="journal">
           <div className="quote-mark">“</div>
           <blockquote>The best journeys are not measured in miles, but in the moments that make you feel alive.</blockquote>
-          <span>THE SAVANNA TRAILS PHILOSOPHY</span>
+          <span>THE SPLINDER SAFARIS PHILOSOPHY</span>
         </section>
 
         <section className="section planning-section" id="contact">
@@ -211,7 +210,7 @@ function App() {
           <p>Thoughtfully planned journeys.<br />Wildly unforgettable Kenya.</p>
           <div className="footer-links"><a href="#destinations">Destinations</a><a href="#safaris">Safari packages</a><a href="#about">About us</a><a href="#contact">Contact</a></div>
         </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} Savanna Trails. Brand name is a working placeholder.</span><span>Made for the love of Kenya.</span></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} Splinder Safaris. Brand name is a working placeholder.</span><span>Made for the love of Kenya.</span></div>
       </footer>
 
       {bookingOpen && (

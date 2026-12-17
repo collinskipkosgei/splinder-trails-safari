@@ -48,7 +48,7 @@ export default function GuestEnquiryPage({ token }: { token: string }) {
   const [sendError, setSendError] = useState('')
 
   useEffect(() => {
-    document.title = 'Your Safari Conversation | Savanna Trails'
+    document.title = 'Your Safari Conversation | Splinder Safaris'
     const meta = document.createElement('meta')
     meta.name = 'referrer'
     meta.content = 'no-referrer'
@@ -145,7 +145,7 @@ export default function GuestEnquiryPage({ token }: { token: string }) {
         ) : enquiry ? (
           <>
             <div className="guest-intro">
-              <div className="section-kicker">SAVANNA TRAILS SUPPORT</div>
+              <div className="section-kicker">SPLINDER SAFARIS SUPPORT</div>
               <h1>Your safari <em>conversation.</em></h1>
               <p>Hello {enquiry.name}, this is your private space to discuss your safari plans with our team.</p>
             </div>

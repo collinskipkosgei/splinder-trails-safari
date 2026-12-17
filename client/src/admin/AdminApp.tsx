@@ -320,7 +320,7 @@ export default function AdminApp() {
     `KES ${Number(value || 0).toLocaleString('en-KE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
 
-  if (!token) return <div className="admin-login-wrap"><form className="admin-login" onSubmit={login}><div className="admin-brand"><span>✦</span><div><b>SAVANNA</b><small>TRAILS & TOURS</small></div></div><p className="admin-eyebrow">SECURE ADMIN AREA</p><h1>Welcome back.</h1><p className="admin-muted">Sign in to manage safari enquiries and experiences.</p>{error && <div className="admin-error">{error}</div>}<label>Email address<input type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="admin@yourcompany.com" /></label><label>Password<input type="password" required value={password} onChange={e => setPassword(e.target.value)} placeholder="Your password" /></label><button className="admin-primary" disabled={loginBusy}>{loginBusy ? 'Signing in…' : 'Sign in to dashboard'}</button><a href="/" className="admin-back">← Back to website</a></form></div>
+  if (!token) return <div className="admin-login-wrap"><form className="admin-login" onSubmit={login}><div className="admin-brand admin-login-brand"><img src="/splinder-safaris-logo.png" alt="Splinder Safaris" /></div><p className="admin-eyebrow">SECURE ADMIN AREA</p><h1>Welcome back.</h1><p className="admin-muted">Sign in to manage safari enquiries and experiences.</p>{error && <div className="admin-error">{error}</div>}<label>Email address<input type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="admin@yourcompany.com" /></label><label>Password<input type="password" required value={password} onChange={e => setPassword(e.target.value)} placeholder="Your password" /></label><button className="admin-primary" disabled={loginBusy}>{loginBusy ? 'Signing in…' : 'Sign in to dashboard'}</button><a href="/" className="admin-back">← Back to website</a></form></div>
 
   const nav: { id: Tab; label: string; icon: typeof Activity }[] = [
     { id: 'overview', label: 'Overview', icon: Activity },
@@ -331,8 +331,8 @@ export default function AdminApp() {
     { id: 'packages', label: 'Safari packages', icon: Package },
     { id: 'destinations', label: 'Destinations', icon: MapPin }
   ]
-  return <div className="admin-layout"><aside className="admin-sidebar"><div className="admin-brand"><span>✦</span><div><b>SAVANNA</b><small>TRAILS & TOURS</small></div></div><p className="admin-side-label">WORKSPACE</p>{nav.map(n => <button key={n.id} className={tab === n.id ? 'admin-nav active' : 'admin-nav'} onClick={() => { setTab(n.id); setEditing(null); setEditorOpen(false) }}><n.icon size={18} />{n.label}{n.id === 'enquiries' && stats.newEnquiries > 0 && <i>{stats.newEnquiries}</i>}</button>)}<div className="admin-side-bottom"><ShieldCheck size={17} /><span>Protected admin access</span></div></aside>
-    <main className="admin-main"><header className="admin-top"><div><span className="admin-eyebrow">SAVANNA TRAILS / MANAGEMENT</span><h1>{tab === 'overview' ? 'Overview' : tab === 'enquiries' ? 'Safari enquiries' : tab === 'bookings' ? 'Bookings' : tab === 'payments' ? 'Payments' : tab === 'customers' ? 'Customers' : tab === 'packages' ? 'Safari packages' : 'Destinations'}</h1></div><div className="admin-user"><span className="admin-avatar">{adminName.charAt(0).toUpperCase()}</span><span>{adminName}</span><button onClick={logout} title="Sign out"><LogOut size={17} /></button></div></header>
+  return <div className="admin-layout"><aside className="admin-sidebar"><div className="admin-brand admin-sidebar-brand"><img src="/splinder-safaris-icon.png" alt="" /><div><b>Splinder</b><small>SAFARIS</small></div></div><p className="admin-side-label">WORKSPACE</p>{nav.map(n => <button key={n.id} className={tab === n.id ? 'admin-nav active' : 'admin-nav'} onClick={() => { setTab(n.id); setEditing(null); setEditorOpen(false) }}><n.icon size={18} />{n.label}{n.id === 'enquiries' && stats.newEnquiries > 0 && <i>{stats.newEnquiries}</i>}</button>)}<div className="admin-side-bottom"><ShieldCheck size={17} /><span>Protected admin access</span></div></aside>
+    <main className="admin-main"><header className="admin-top"><div><span className="admin-eyebrow">SPLINDER SAFARIS / MANAGEMENT</span><h1>{tab === 'overview' ? 'Overview' : tab === 'enquiries' ? 'Safari enquiries' : tab === 'bookings' ? 'Bookings' : tab === 'payments' ? 'Payments' : tab === 'customers' ? 'Customers' : tab === 'packages' ? 'Safari packages' : 'Destinations'}</h1></div><div className="admin-user"><span className="admin-avatar">{adminName.charAt(0).toUpperCase()}</span><span>{adminName}</span><button onClick={logout} title="Sign out"><LogOut size={17} /></button></div></header>
     {error && <div className="admin-error inline-error">{error}<button onClick={() => setError('')}><X size={15}/></button></div>}
     {loading && <p className="admin-muted">Refreshing dashboard…</p>}
     {tab === 'overview' && <><div className="admin-stat-grid">{[
@@ -533,7 +533,7 @@ export default function AdminApp() {
             {selectedEnquiry.replies?.length
               ? selectedEnquiry.replies.map((reply, index) => (
                 <article key={`${reply.createdAt}-${index}`}>
-                  <b>{reply.senderName || 'Savanna Trails Team'}</b>
+                  <b>{reply.senderName || 'Splinder Safaris Team'}</b>
                   <p>{reply.message}</p>
                   <small>{new Date(reply.createdAt).toLocaleString()}</small>
                 </article>
@@ -586,7 +586,7 @@ export default function AdminApp() {
         </section>
       </div>
     )}
-    <footer className="admin-footer">Savanna Trails Admin · Keep customer information confidential.</footer></main></div>
+    <footer className="admin-footer">Splinder Safaris Admin · Keep customer information confidential.</footer></main></div>
 }
 
 function EnquiryTable({ enquiries, onStatus, onOpen }: {

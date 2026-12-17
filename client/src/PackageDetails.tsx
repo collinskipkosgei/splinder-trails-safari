@@ -62,7 +62,7 @@ export default function PackageDetails() {
         <Link to="/" className="details-back">
           <ArrowLeft size={17} /> Back to safaris
         </Link>
-        <span>SAVANNA TRAILS & TOURS</span>
+        <span>SPLINDER SAFARIS & TOURS</span>
       </header>
 
       <section className="details-hero">

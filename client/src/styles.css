@@ -556,3 +556,29 @@ h2{font-family:'Playfair Display',serif;font-size:clamp(39px,5vw,64px);line-heig
   .guest-message-own { margin-left: 3%; }
   .guest-message-meta { align-items: flex-start; flex-direction: column; gap: 4px; }
 }
+
+/* SPLINDER SAFARIS BRAND LOGO */
+.header .brand {
+  display: flex;
+  align-items: center;
+  width: 270px;
+  flex-shrink: 0;
+}
+
+.header .brand img {
+  display: block;
+  width: 100%;
+  height: 76px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media (max-width: 650px) {
+  .header .brand {
+    width: 205px;
+  }
+
+  .header .brand img {
+    height: 62px;
+  }
+}

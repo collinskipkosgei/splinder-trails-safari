@@ -212,7 +212,7 @@ router.patch('/enquiries/:id/itinerary', asyncRoute(async (req, res) => {
   if (req.body.notifyCustomer === true && status === "sent") {
     enquiry.replies.push({
       message: "We have prepared an updated safari itinerary for you. Please review it in your private conversation and let us know if you have any questions.",
-      senderName: "Savanna Trails Team"
+      senderName: "Splinder Safaris Team"
     })
   }
 
@@ -239,7 +239,7 @@ router.post('/enquiries/:id/replies', asyncRoute(async (req, res) => {
 
   enquiry.replies.push({
     message,
-    senderName: 'Savanna Trails Team'
+    senderName: 'Splinder Safaris Team'
   })
 
   await enquiry.save()

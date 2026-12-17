@@ -1,12 +1,37 @@
-# Savanna Trails — Phase 1 + Phase 2
+# Savanna Trails
 
-A Kenya safari operator website with a React + TypeScript frontend, Express API, MongoDB database and protected admin dashboard. “Savanna Trails” is a working brand placeholder.
+A website for a Kenya safari operator. Visitors browse safari packages and destinations and send enquiries. Staff manage everything from a protected admin dashboard.
 
-## Requirements
-- Node.js 18 or newer
-- A MongoDB Atlas database (or local MongoDB)
+> "Savanna Trails" is a placeholder brand name.
 
-## 1. Install dependencies
+## Features
+
+**Public site**
+- Safari packages and destinations
+- Enquiry submission
+
+**Admin dashboard**
+- Overview statistics and latest enquiries
+- Enquiry tracking: new, contacted, quoted, confirmed, closed
+- Create, edit, hide and delete packages and destinations
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Backend | Node.js, Express |
+| Database | MongoDB (Atlas or local) |
+| Authentication | JSON Web Tokens (JWT) |
+
+## Getting started
+
+### Prerequisites
+- Node.js 18 or newer (a currently supported LTS release is recommended)
+- A MongoDB Atlas database or a local MongoDB server
+
+### 1. Install dependencies
+
 From the project root:
 
 ```bash
@@ -14,84 +39,120 @@ npm install
 npm run install:server
 ```
 
-## 2. Configure MongoDB and the administrator
-1. Open `server/.env.example` and copy it to `server/.env`.
-2. Replace `MONGODB_URI` with your MongoDB Atlas connection string. Create a database user and allow your development IP in Atlas Network Access.
-3. Replace `JWT_SECRET` with a long random secret (at least 32 characters).
-4. Set `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD` (at least 12 characters).
-5. Set `CLIENT_ORIGIN=http://localhost:5173` for local development.
+### 2. Set up environment variables
 
-Create your admin login:
+Copy the example file:
+
+```bash
+cp server/.env.example server/.env
+```
+
+On Windows Command Prompt, use `copy server\.env.example server\.env`.
+
+Then edit `server/.env`:
+
+| Variable | Value |
+|---|---|
+| `MONGODB_URI` | Your MongoDB connection string |
+| `JWT_SECRET` | A random secret of at least 32 characters |
+| `ADMIN_EMAIL` | Admin login email |
+| `ADMIN_PASSWORD` | A strong password of at least 12 characters |
+| `CLIENT_ORIGIN` | `http://localhost:5173` for local development |
+
+If you use Atlas, create a database user and allow your IP address under **Network Access**.
+
+### 3. Create the admin account
 
 ```bash
 npm --prefix server run seed:admin
 ```
 
-Optionally load the sample safari packages and destinations into MongoDB:
+Optionally, load sample packages and destinations:
 
 ```bash
 npm --prefix server run seed:content
 ```
 
-These sample package prices are illustrative. Confirm real rates, inclusions, park fees and availability before publishing them.
+> Sample prices are illustrative only.
 
-## 3. Start the frontend and backend
+### 4. Run the app
+
 Open two terminals in the project root.
 
-Terminal 1:
-
 ```bash
+# Terminal 1: frontend
 npm run dev
 ```
 
-Terminal 2:
-
 ```bash
+# Terminal 2: API
 npm run dev:server
 ```
 
-Frontend: http://localhost:5173
-Admin dashboard: http://localhost:5173/admin
-API health check: http://localhost:5000/api/health
+| Service | URL |
+|---|---|
+| Website | http://localhost:5173 |
+| Admin dashboard | http://localhost:5173/admin |
+| API health check | http://localhost:5000/api/health |
 
-## Admin dashboard
-Sign in using the email and password configured in `server/.env`. The dashboard supports:
-- Overview statistics and latest enquiries
-- Enquiry status updates: new, contacted, quoted, confirmed and closed
-- Create, edit, hide and delete safari packages
-- Create, edit, hide and delete destinations
+Sign in to the dashboard with the `ADMIN_EMAIL` and `ADMIN_PASSWORD` you set.
 
-The admin token is stored in browser local storage. Sign out when using a shared computer. Use HTTPS in production.
+## API reference
 
-## API routes
-Public:
-- `GET /api/health`
-- `POST /api/enquiries`
-- `GET /api/packages`
-- `GET /api/destinations`
-- `POST /api/auth/login`
+### Public
 
-Protected (send `Authorization: Bearer <token>`):
-- `GET /api/auth/me`
-- `GET /api/admin/stats`
-- `GET /api/admin/enquiries`
-- `PATCH /api/admin/enquiries/:id`
-- `GET|POST /api/admin/packages`
-- `PATCH|DELETE /api/admin/packages/:id`
-- `GET|POST /api/admin/destinations`
-- `PATCH|DELETE /api/admin/destinations/:id`
+| Method | Route |
+|---|---|
+| GET | `/api/health` |
+| GET | `/api/packages` |
+| GET | `/api/destinations` |
+| POST | `/api/enquiries` |
+| POST | `/api/auth/login` |
 
-## Production build
+### Protected
+
+Send the header `Authorization: Bearer <token>`.
+
+| Method | Route |
+|---|---|
+| GET | `/api/auth/me` |
+| GET | `/api/admin/stats` |
+| GET | `/api/admin/enquiries` |
+| PATCH | `/api/admin/enquiries/:id` |
+| GET, POST | `/api/admin/packages` |
+| PATCH, DELETE | `/api/admin/packages/:id` |
+| GET, POST | `/api/admin/destinations` |
+| PATCH, DELETE | `/api/admin/destinations/:id` |
+
+## Deployment
+
+Build the frontend:
+
 ```bash
 npm run build
 ```
-Frontend output is generated in `dist/`. Deploy the API separately (for example, Render or Railway) and set its environment variables there. Set `VITE_API_URL` at frontend build time to the deployed API base URL ending in `/api`; set the API's `CLIENT_ORIGIN` to the deployed frontend origin.
 
-## Important launch checklist
-- Replace the placeholder business name, logo, phone, email and contact details.
-- Replace demo images with photography you own or are licensed to use.
-- Verify every price, itinerary, park fee, accommodation, vehicle and availability detail.
-- Use a strong unique JWT secret and admin password; never commit `.env` files.
-- Configure database backups, HTTPS, monitoring and an email notification provider before relying on enquiries operationally.
-- This phase stores enquiries in MongoDB and provides dashboard management. It does not yet send email/WhatsApp notifications, collect payments, guarantee availability or confirm a safari automatically.
-# splinder-trails-safari
+The output goes to `dist/`. Deploy the API separately (for example on Render or Railway) with its environment variables.
+
+- Set `VITE_API_URL` when building the frontend, to the deployed API URL ending in `/api`.
+- Set `CLIENT_ORIGIN` on the API to the deployed frontend origin.
+
+## Security notes
+- The admin token is stored in browser local storage. Sign out on shared computers.
+- Use HTTPS in production.
+- Never commit `.env` files.
+
+## Current limitations
+
+The app stores enquiries and lets staff manage them. It does not yet:
+- Send email or WhatsApp notifications
+- Collect payments
+- Check availability or confirm bookings automatically
+
+## Launch checklist
+- [ ] Replace the placeholder name, logo, phone, email and contact details
+- [ ] Replace demo images with photos you own or are licensed to use
+- [ ] Verify prices, itineraries, park fees, accommodation, vehicles and availability
+- [ ] Set a unique JWT secret and a strong admin password
+- [ ] Configure database backups, HTTPS and monitoring
+- [ ] Add an email notification provider before relying on enquiries
